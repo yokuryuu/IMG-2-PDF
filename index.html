@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IMG 2 PDF</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <h1>IMG 2 PDF</h1>
+        </header>
+        <main>
+            <section id="tool" class="card">
+                <label class="dropzone">
+                    <input id="files" type="file" accept="image/*" multiple>
+                    <strong>Upload Images</strong>
+                    <span>Click to choose, or drag images here</span>
+                </label>
+                <label class="filename">
+                    File Name:
+                    <input id="name" type="text" placeholder="File Name">
+                </label>
+                <div class="actions">
+                    <button id="create" disabled>Create PDF</button>
+                    <button id="download" disabled>Download PDF</button>
+                    <button id="remove-all" disabled>Remove All</button>
+                </div>
+                <progress id="progress" hidden></progress>
+                <p id="status" role="status">No uploaded images yet.</p>
+                <ol id="gallery"></ol>
+                <template id="entry">
+                    <li>
+                        <img alt="" loading="lazy">
+                        <small></small>
+                        <button class="remove">×</button>
+                    </li>
+                </template>
+            </section>
+            <section class="card">
+                <h2>Step By Step Guide</h2>
+            </section>
+            <section class="card">
+                <h2>Additional Information</h2>
+            </section>
+        </main>
+    </body>
+</html>

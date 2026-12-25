@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Nunito+Sans:wght@400;600&display=swap");
+
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#eceef1, #171a1f);
+    --paper: light-dark(#ffffff, #20242b);
+    --ink: light-dark(#1f242c, #eceef2);
+    --muted: light-dark(#596170, #a6adba);
+    --line: light-dark(#cbd0d8, #3b424e);
+    --accent: light-dark(#424e62, #bcc6d6);
+    --accent-ink: light-dark(#ffffff, #171c25);
+    --tint: light-dark(#e4e8ee, #2a303a);
+    --blue: light-dark(#2d55a9, #9fc3ff);
+    --red: light-dark(#a92d36, #ff9fa5);
+    --heading: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.6 "Nunito Sans", system-ui, sans-serif;
+    padding: 2.5rem 1rem 4rem;
+}
+
+header { max-width: 46rem; margin-inline: auto; }
+h1, h2 { font-family: var(--heading); line-height: 1.15; }
+h1 { font-size: 2rem; margin-bottom: 2rem; }
+h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+.card {
+    width: max(50vw, min(100%, 30rem));
+    margin: 0 auto 1.5rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.card :is(ol, ul):not(#gallery) { padding-left: 1.25rem; }
+
+#tool {
+    width: max(60vw, min(100%, 36rem));
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Upload area, drawn as a stack of pages */
+.dropzone {
+    position: relative;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    min-height: 12rem;
+    margin: 0 10px 10px 0;
+    background: var(--tint);
+    border: 2px dashed var(--accent);
+    border-radius: 4px;
+    box-shadow:
+        5px 5px 0 var(--paper), 5px 5px 0 1px var(--line),
+        10px 10px 0 var(--paper), 10px 10px 0 1px var(--line);
+}
+.dropzone:hover, .dropzone:focus-within { border-style: solid; }
+.dropzone strong { font: 600 1.35rem var(--heading); color: var(--accent); }
+.dropzone span { font-size: 0.95rem; color: var(--muted); }
+/* The invisible input covers the area, so click and drop both work */
+#files { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.filename {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+#name {
+    flex: 1;
+    min-width: 12rem;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+button { font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible, .dropzone:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.actions button {
+    flex: 0 1 10rem;
+    padding: 0.65rem 1rem;
+    background: transparent;
+    border: 2px solid;
+    border-radius: 4px;
+}
+.actions button:enabled:hover { filter: brightness(1.12); }
+#create { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+#download { color: var(--blue); }
+#remove-all { color: var(--red); }
+
+#progress { width: 100%; height: 0.6rem; accent-color: var(--accent); }
+#status { color: var(--muted); text-align: center; }
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    grid-auto-rows: max-content;
+    gap: 1rem;
+    max-height: 32rem;
+    overflow-y: auto;
+    list-style: none;
+    counter-reset: page;
+}
+#gallery:empty { display: none; }
+
+#gallery li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-size: 0.8rem;
+    text-align: center;
+    counter-increment: page;
+}
+#gallery li::after { content: "Page " counter(page); color: var(--muted); }
+#gallery img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+#gallery small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.remove {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
